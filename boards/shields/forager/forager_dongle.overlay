@@ -1,0 +1,22 @@
+/*
+ * Forager dongle: the central split part, with no keys of its own.
+ *
+ * It shares the keyboard's matrix transform and physical layout (see
+ * forager_layout.dtsi) so key events from the left and right halves map to
+ * the same key positions, but it has no scanner: the mock kscan emits no
+ * events, so the dongle contributes no keys of its own.
+ */
+#include "forager_layout.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+    };
+
+    mock_kscan: mock_kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
